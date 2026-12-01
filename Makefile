@@ -1,24 +1,27 @@
-dict2: main.o record.o linklist.o bit.o search_output.o ptree.o
-	gcc -Wall -g -o dict2 main.o record.o linklist.o bit.o search_output.o ptree.o
+CC = gcc
+CFLAGS = -Wall -g -Iinclude
 
-main.o: main.c linklist.h search_output.h linklist.h ptree.h
-	gcc -c main.c
+SRC_DIR = src
+INC_DIR = include
+BUILD_DIR = build
 
-bit.o: bit.h bit.c
-	gcc -c bit.c
+TARGET = dict2
+SRCS = $(SRC_DIR)/main.c $(SRC_DIR)/record.c $(SRC_DIR)/linklist.c \
+       $(SRC_DIR)/bit.c $(SRC_DIR)/search_output.c $(SRC_DIR)/ptree.c
+OBJS = $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 
-record.o: record.c record.h bit.h
-	gcc -c record.c
+.PHONY: all clean
 
-linklist.o: linklist.c linklist.h record.h search_output.h
-	gcc -c linklist.c
+all: $(TARGET)
 
-search_output.o: search_output.c record.h linklist.h
-	gcc -c search_output.c
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^
 
-ptree.o: ptree.c ptree.h record.h search_output.h bit.h
-	gcc -c ptree.c
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
 
 clean:
-	rm -f -i *.o dict2
-
+	rm -rf $(BUILD_DIR) $(TARGET)

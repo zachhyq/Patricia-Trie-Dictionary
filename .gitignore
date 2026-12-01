@@ -1,0 +1,13 @@
+# Build artifacts
+build/
+*.o
+dict2
+*.dSYM/
+
+# Output files from local test runs
+output*.txt
+*.out
+
+# macOS / Editor files
+.DS_Store
+.vscode/
